@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیر شهریه | نرم‌افزار مدیریت اعضا و شهریه باشگاه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17181A;
+    --surface:#232527;
+    --surface-2:#2C2F33;
+    --paper:#F1EEE7;
+    --paper-dim:#B9B5AC;
+    --gold:#E8A33D;
+    --gold-dim:#7A5A28;
+    --clay:#C1502E;
+    --line: rgba(241,238,231,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Vazirmatn', sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; direction:ltr; unicode-bidi:isolate; }
+  a{color:inherit; text-decoration:none;}
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  img,svg{display:block;}
+
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,24,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:-0.01em; }
+  .brand .dot{ width:10px; height:10px; border-radius:2px; background:var(--gold); transform:rotate(45deg); }
+  nav .links{ display:flex; gap:28px; font-size:0.92rem; color:var(--paper-dim); }
+  nav .links a:hover{ color:var(--paper); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:8px; font-weight:700; font-size:0.9rem;
+    background:var(--gold); color:var(--ink); border:1px solid var(--gold);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); box-shadow:0 8px 20px -6px rgba(232,163,61,0.45); }
+  .btn.ghost{ background:transparent; color:var(--paper); border-color:var(--line); }
+  .btn.ghost:hover{ border-color:var(--paper-dim); box-shadow:none; }
+  nav .btn{ padding:9px 18px; font-size:0.85rem; }
+
+  @media(max-width:760px){ nav .links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 40px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  @media(max-width:900px){ .hero .wrap{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; direction:ltr; unicode-bidi:isolate;
+    font-size:0.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); background:rgba(232,163,61,0.1);
+    border:1px solid rgba(232,163,61,0.3); padding:6px 12px; border-radius:100px;
+    margin-bottom:22px;
+  }
+  h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight:900; letter-spacing:-0.02em; line-height:1.28;
+    margin-bottom:22px;
+  }
+  h1 .accent{ color:var(--gold); }
+  .lead{ font-size:1.08rem; color:var(--paper-dim); max-width:46ch; margin-bottom:34px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px; }
+  .hero-note{ font-size:0.85rem; color:var(--paper-dim); display:flex; gap:22px; flex-wrap:wrap; }
+  .hero-note span{ display:flex; align-items:center; gap:7px; }
+  .hero-note b{ color:var(--gold); font-family:'IBM Plex Mono',monospace; }
+
+  /* ---------- SIGNATURE: MEMBERSHIP CARD ---------- */
+  .card-stage{
+    position:relative; height:420px;
+    display:flex; align-items:center; justify-content:center;
+    perspective:1400px;
+  }
+  .mcard{
+    width:320px; aspect-ratio: 1.6 / 1;
+    border-radius:16px;
+    background: linear-gradient(155deg, #2E3236 0%, #1C1E20 68%);
+    border:1px solid rgba(241,238,231,0.14);
+    box-shadow: 0 40px 70px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    padding:22px 24px;
+    position:relative;
+    transform: rotate3d(1, -1, 0.15, 16deg);
+    animation: settle 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes settle{
+    from{ transform: rotate3d(1,-1,0.15, 30deg) translateY(24px); opacity:0; }
+    to{ transform: rotate3d(1,-1,0.15, 16deg) translateY(0); opacity:1; }
+  }
+  .mcard .top-row{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .mcard .club{ font-weight:800; font-size:0.95rem; }
+  .mcard .club small{ display:block; font-weight:400; color:var(--paper-dim); font-size:0.68rem; margin-top:2px; }
+  .mcard .chip{ width:34px; height:24px; border-radius:5px; background:linear-gradient(135deg,#c9a45c,#7a5a28); }
+  .mcard .name{ margin-top:28px; font-size:1.05rem; font-weight:700; }
+  .mcard .rows{ display:flex; justify-content:space-between; margin-top:16px; font-family:'IBM Plex Mono',monospace; direction:ltr; unicode-bidi:isolate; font-size:0.72rem; color:var(--paper-dim); }
+  .mcard .status{
+    position:absolute; left:22px; bottom:20px;
+    font-family:'IBM Plex Mono',monospace; direction:ltr; unicode-bidi:isolate;
+    font-size:0.68rem; font-weight:600; letter-spacing:.06em;
+    padding:5px 11px; border-radius:100px;
+    animation: statusFlip 5s ease-in-out infinite;
+  }
+  @keyframes statusFlip{
+    0%, 42%{ background:rgba(193,80,46,0.16); color:#E88569; box-shadow:0 0 0 1px rgba(193,80,46,0.4) inset; }
+    50%, 92%{ background:rgba(232,163,61,0.16); color:var(--gold); box-shadow:0 0 0 1px rgba(232,163,61,0.4) inset; }
+    100%{ background:rgba(193,80,46,0.16); color:#E88569; box-shadow:0 0 0 1px rgba(193,80,46,0.4) inset; }
+  }
+  .mcard .status::before{ content:"● بدهکار"; animation: statusText 5s ease-in-out infinite; }
+  @keyframes statusText{
+    0%, 42%{ content:"● بدهکار"; }
+    50%, 92%{ content:"● فعال"; }
+    100%{ content:"● بدهکار"; }
+  }
+  .glow{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    background: radial-gradient(circle, rgba(232,163,61,0.16), transparent 70%);
+    filter:blur(10px); z-index:-1;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mcard, .mcard .status, .mcard .status::before{ animation:none !important; }
+  }
+
+  /* ---------- SECTION shell ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--line); }
+  .stitle{ font-size:clamp(1.5rem,2.6vw,2.1rem); font-weight:800; letter-spacing:-0.01em; margin-bottom:14px; }
+  .ssub{ color:var(--paper-dim); max-width:58ch; margin-bottom:48px; font-size:1rem; }
+  .kicker{ font-family:'IBM Plex Mono',monospace; direction:ltr; unicode-bidi:isolate; font-size:0.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; display:block; }
+
+  /* ---------- PAIN ---------- */
+  .pains{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media(max-width:800px){ .pains{ grid-template-columns:1fr; } }
+  .pain{ background:var(--surface); padding:30px 26px; }
+  .pain .num{ font-family:'IBM Plex Mono',monospace; color:var(--clay); font-size:0.8rem; margin-bottom:14px; display:block; }
+  .pain h3{ font-size:1.05rem; margin-bottom:10px; }
+  .pain p{ color:var(--paper-dim); font-size:0.92rem; }
+
+  /* ---------- FEATURES ---------- */
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media(max-width:900px){ .features{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:620px){ .features{ grid-template-columns:1fr; } }
+  .feat{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:26px; transition:border-color .15s ease, transform .15s ease;
+  }
+  .feat:hover{ border-color:rgba(232,163,61,0.4); transform:translateY(-2px); }
+  .feat .ic{ width:38px; height:38px; border-radius:9px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.1rem; }
+  .feat h3{ font-size:1rem; margin-bottom:8px; }
+  .feat p{ color:var(--paper-dim); font-size:0.88rem; }
+
+  /* ---------- DASHBOARD MOCK ---------- */
+  .mockwrap{ display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+  @media(max-width:900px){ .mockwrap{ grid-template-columns:1fr; } }
+  .mock{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .mock .mockbar{ display:flex; gap:6px; margin-bottom:16px; }
+  .mock .mockbar span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .mockrow{ display:flex; justify-content:space-between; align-items:center; padding:11px 4px; border-bottom:1px solid var(--line); font-size:0.85rem; }
+  .mockrow:last-child{ border-bottom:none; }
+  .mockrow .who{ display:flex; align-items:center; gap:10px; }
+  .mockrow .av{ width:26px; height:26px; border-radius:50%; background:var(--surface-2); }
+  .tag{ font-family:'IBM Plex Mono',monospace; direction:ltr; unicode-bidi:isolate; font-size:0.68rem; padding:3px 9px; border-radius:100px; }
+  .tag.ok{ background:rgba(232,163,61,0.14); color:var(--gold); }
+  .tag.bad{ background:rgba(193,80,46,0.16); color:#E88569; }
+  .mockchart{ display:flex; align-items:flex-end; gap:5px; height:70px; margin-top:16px; }
+  .mockchart i{ flex:1; background:linear-gradient(180deg, var(--gold), var(--gold-dim)); border-radius:3px 3px 0 0; opacity:.85; }
+
+  .mockside h3{ font-size:1.3rem; margin-bottom:14px; }
+  .mockside p{ color:var(--paper-dim); margin-bottom:14px; }
+  .checklist{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+  .checklist li{ display:flex; align-items:center; gap:10px; font-size:0.92rem; }
+  .checklist li::before{ content:"◆"; color:var(--gold); font-size:0.6rem; }
+
+  /* ---------- OFFLINE STRIP ---------- */
+  .strip{ background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:40px 0; }
+  .strip .wrap{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .strip h4{ font-size:1.1rem; }
+  .strip p{ color:var(--paper-dim); font-size:0.9rem; }
+
+  /* ---------- CTA ---------- */
+  .cta-box{
+    background: linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line); border-radius:20px;
+    padding:56px 44px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-box::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(600px circle at 50% 0%, rgba(232,163,61,0.12), transparent 60%);
+  }
+  .cta-box h2{ font-size:clamp(1.5rem,3vw,2.1rem); font-weight:800; margin-bottom:14px; position:relative; }
+  .cta-box p{ color:var(--paper-dim); margin-bottom:30px; position:relative; }
+  .cta-btns{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:36px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; color:var(--paper-dim); font-size:0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span> مدیر شهریه</div>
+    <div class="links">
+      <a href="#features">امکانات</a>
+      <a href="#dashboard">داشبورد</a>
+      <a href="#offline">آفلاین بودن</a>
+    </div>
+    <a class="btn" href="#contact">درخواست دمو</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">نرم‌افزار دسکتاپ · بدون نیاز به اینترنت</span>
+      <h1>یادت نره <span class="accent">کی شهریه‌شو نداده</span>،<br>قبل از اینکه اون یادش بره.</h1>
+      <p class="lead">نرم‌افزاری ساده برای مدیریت اعضا و شهریه باشگاه؛ به‌جای دفترچه و اکسل. یک بار نصب می‌کنید، روی سیستم خودتون کار می‌کنه، بدون نیاز به اینترنت یا سرور.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#contact">درخواست دمو رایگان</a>
+        <a class="btn ghost" href="#features">دیدن امکانات ↓</a>
+      </div>
+      <div class="hero-note">
+        <span>بدون نیاز به اینترنت</span>
+        <span>تقویم <b>شمسی</b></span>
+        <span>خروجی <b>CSV</b></span>
+      </div>
+    </div>
+    <div class="card-stage">
+      <div class="glow"></div>
+      <div class="mcard">
+        <div class="top-row">
+          <div class="club">باشگاه بدنسازی<small>کارت عضویت</small></div>
+          <div class="chip"></div>
+        </div>
+        <div class="name">علی محمدی</div>
+        <div class="rows">
+          <span>ID 00842</span>
+          <span>1404/06/01</span>
+        </div>
+        <div class="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pains">
+  <div class="wrap">
+    <span class="kicker">مشکل روزمره باشگاه‌ها</span>
+    <h2 class="stitle">دفترچه و اکسل، دیر یا زود دستتو رو می‌کنن</h2>
+    <p class="ssub">اگه با یکی از این‌ها آشنایی، این نرم‌افزار برای همینه.</p>
+    <div class="pains">
+      <div class="pain">
+        <span class="num">۰۱</span>
+        <h3>دفترچه گم می‌شه یا پاره می‌شه</h3>
+        <p>تاریخچه پرداخت چند ساله یه عضو، روی یه برگه‌ست که ممکنه هر لحظه گم بشه.</p>
+      </div>
+      <div class="pain">
+        <span class="num">۰۲</span>
+        <h3>یادت نمی‌مونه کی بدهکاره</h3>
+        <p>سرت با باشگاه گرمه و یادت می‌ره کدوم عضو تاریخش تموم شده و هنوز نیومده تمدید کنه.</p>
+      </div>
+      <div class="pain">
+        <span class="num">۰۳</span>
+        <h3>گزارش گرفتن وقت‌گیره</h3>
+        <p>درآمد ماه گذشته، تعداد اعضای فعال، لیست بدهکارها — همه باید دستی شمرده بشن.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="kicker">امکانات</span>
+    <h2 class="stitle">همه‌چی توی یک صفحه</h2>
+    <p class="ssub">مدیریت اعضا، ثبت شهریه، و گزارش‌ها — بدون پیچیدگی اضافه.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">👥</div><h3>مدیریت اعضا</h3><p>افزودن، ویرایش و جست‌وجوی سریع اعضا با آخرین وضعیت پرداخت هر کدوم.</p></div>
+      <div class="feat"><div class="ic">💳</div><h3>ثبت شهریه</h3><p>هر پرداخت به تاریخچه مالی عضو اضافه می‌شه و وضعیتش خودکار به‌روز می‌شه.</p></div>
+      <div class="feat"><div class="ic">📅</div><h3>تقویم شمسی</h3><p>تاریخ‌ها به‌صورت کامل شمسی، بدون سردرگمی با تاریخ میلادی.</p></div>
+      <div class="feat"><div class="ic">📊</div><h3>داشبورد زنده</h3><p>آمار لحظه‌ای اعضای فعال، بدهکار، و نمودار درآمد ۱۴ روز اخیر.</p></div>
+      <div class="feat"><div class="ic">📁</div><h3>خروجی و پشتیبان‌گیری</h3><p>خروجی CSV از لیست اعضا، و پشتیبان‌گیری کامل با یک کلیک.</p></div>
+      <div class="feat"><div class="ic">🔌</div><h3>کاملاً آفلاین</h3><p>هیچ وابستگی به اینترنت یا سرور نداره؛ اطلاعات فقط روی سیستم خودتونه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="wrap mockwrap">
+    <div class="mock">
+      <div class="mockbar"><span></span><span></span><span></span></div>
+      <div class="mockrow"><div class="who"><div class="av"></div>علی محمدی</div><span class="tag ok">فعال</span></div>
+      <div class="mockrow"><div class="who"><div class="av"></div>رضا کریمی</div><span class="tag bad">بدهکار</span></div>
+      <div class="mockrow"><div class="who"><div class="av"></div>سارا احمدی</div><span class="tag ok">فعال</span></div>
+      <div class="mockrow"><div class="who"><div class="av"></div>حسین رستمی</div><span class="tag bad">بدهکار</span></div>
+      <div class="mockchart">
+        <i style="height:35%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:70%"></i>
+        <i style="height:50%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:45%"></i>
+        <i style="height:75%"></i><i style="height:65%"></i><i style="height:85%"></i><i style="height:55%"></i>
+      </div>
+    </div>
+    <div class="mockside">
+      <span class="kicker">داشبورد</span>
+      <h3>یه نگاه، همه‌چی رو نشون می‌ده</h3>
+      <p>به‌جای گشتن توی دفترچه، همون لحظه که وارد برنامه می‌شید می‌بینید کی فعاله، کی بدهکاره و درآمد این چند روز چقدر بوده.</p>
+      <ul class="checklist">
+        <li>تعداد اعضای فعال و بدهکار</li>
+        <li>نمودار درآمد ۱۴ روز اخیر</li>
+        <li>گزارش ماهانه با یک کلیک</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="strip" id="offline">
+  <div class="wrap">
+    <div>
+      <h4>اینترنت باشگاه‌تون قطع و وصله؟ مشکلی نیست.</h4>
+      <p>این برنامه از اول برای همین طراحی شده — کاملاً روی سیستم خودتون کار می‌کنه.</p>
+    </div>
+    <div class="btn ghost mono" style="cursor:default;">100% OFFLINE</div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>می‌خواید همین برنامه رو برای باشگاه خودتون داشته باشید؟</h2>
+      <p>یه دمو رایگان ببینید یا سؤال‌تون رو بپرسید — جواب می‌دیم.</p>
+      <div class="cta-btns">
+        <a class="btn" href="tel:+989164679206">تماس تلفنی</a>
+        <a class="btn ghost" href="https://t.me/mohammad70170">پیام در تلگرام</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>مدیر شهریه — نرم‌افزار مدیریت اعضا و شهریه باشگاه</div>
+    <div class="mono">© 1404</div>
+  </div>
+</footer>
+
+</body>
+</html>
